@@ -382,7 +382,6 @@ let horrorStarted = false;
 
 const $ = id => document.getElementById(id);
 
-// 비밀번호에서 암호화 키 생성
 async function deriveKey(password, salt) {
   const enc = new TextEncoder();
 
@@ -466,7 +465,6 @@ async function generateEncryptedPayload(newPassword) {
   return base64;
 }
 
-// 저장된 암호문 해독
 async function unlockData(password, base64Payload) {
   try {
     if (!base64Payload ||
@@ -504,7 +502,6 @@ async function unlockData(password, base64Payload) {
 }
 }
 
-// 로그인
 async function checkPassword() {
   if (horrorStarted) return;
 
@@ -544,7 +541,6 @@ async function checkPassword() {
   $("hintArea").hidden = false;
 }
 
-// 암호 보관함
 function renderSecretCodes() {
   const list = $("secretCodeList");
   list.replaceChildren();
@@ -622,7 +618,6 @@ function enterSite() {
   renderSecretCodes();
 }
 
-// 공포 연출
 function createHorrorText(parent, className) {
   const text = document.createElement("div");
   text.className = className;
@@ -726,7 +721,6 @@ function finishHorror() {
   horrorStarted = false;
 }
 
-// W924 암호화
 function encryptW924(text) {
   const result = [];
 
@@ -750,7 +744,6 @@ function encryptW924(text) {
   return result.join(" ");
 }
 
-// W924 복호화
 function decryptW924(text) {
   const trimmed = text.trim();
   if (!trimmed) throw new Error("암호문을 입력해주세요.");
@@ -772,7 +765,6 @@ function decryptW924(text) {
   return result.join("");
 }
 
-// 이전 방식의 일반 유니코드 16진수 복호화
 function decryptLegacy(text) {
   const trimmed = text.trim();
   if (!trimmed) throw new Error("암호문을 입력해주세요.");
@@ -802,7 +794,6 @@ function decryptLegacy(text) {
   return result.join("");
 }
 
-// 결과 표시
 function showResult(action) {
   const input = $("input").value;
   const output = $("output");
@@ -858,7 +849,6 @@ async function copyResult() {
   }
 }
 
-// 이스터에그
 let secretStep = 0;
 let clickCount = 0;
 
