@@ -393,29 +393,7 @@ async function deriveKey(password, salt) {
     ["deriveKey"]
   );
 
-  return crypto.subtle.deriveKey(
-    {
-      name: "PBKDF2",
-      salt,
-      iterations: 100000,
-      hash: "SHA-256"
-    },
-    keyMaterial,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["encrypt", "decrypt"]
-  );
-}
-
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-
-  const key = await deriveKey(
-    newPassword.trim().toUpperCase(),
-    salt
-  );
-
-  const encrypted = await crypto.subtle.encrypt(
+  o.subtle.encrypt(
     { name: "AES-GCM", iv },
     key,
     new TextEncoder().encode(JSON.stringify(dataToProtect))
@@ -570,6 +548,31 @@ function renderSecretCodes() {
         String(!content.hidden)
       );
     });
+        copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(String(item.code ?? ""));
+        copyButton.textContent = "복사 완료!";
+      } catch (error) {
+        copyButton.textContent = "복사 실패";
+      }
+
+      setTimeout(() => {
+        copyButton.textContent = "암호문 복사";
+      }, 1400);
+    });
+
+    content.appendChild(codeText);
+
+    if (noteText) {
+      content.appendChild(noteText);
+    }
+
+    content.appendChild(copyButton);
+
+    card.append(titleButton, content);
+    list.appendChild(card);
+  });
+}
 
 function showHint() {
   hintUsed = true;
