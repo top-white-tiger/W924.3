@@ -132,12 +132,6 @@ W<span onclick="secretClick('9')">9</span><span onclick="secretClick('2')">2</sp
 <div id="secretMessage"></div>
 
 <script>
-/*
-  배포 전 주의:
-  generateEncryptedPayload()는 암호문 생성용 함수입니다.
-  암호문 생성 후 ENCRYPTED_PAYLOAD에 값을 넣고
-  배포본에서는 생성 함수를 삭제하세요.
-*/
 
 const ENCRYPTED_PAYLOAD = "여기에_생성된_암호문을_붙여넣으세요";
 
@@ -147,7 +141,6 @@ let hintUsed = false;
 let confirmationMode = false;
 let horrorStarted = false;
 
-/* 암호화 키 생성 */
 async function deriveKey(password, salt) {
   const enc = new TextEncoder();
 
@@ -176,10 +169,9 @@ async function deriveKey(password, salt) {
   );
 }
 
-/* 최초 암호문 생성용 함수 */
 async function generateEncryptedPayload(newPassword) {
-  if (typeof newPassword !== "string" || newPassword.length < 12) {
-    throw new Error("비밀번호는 12자 이상이어야 합니다.");
+  if (typeof newPassword !== "string" || newPassword.length < 9) {
+    throw new Error("비밀번호는 9자 이상이어야 합니다.");
   }
 
   const dataToProtect = {
