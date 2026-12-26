@@ -393,34 +393,6 @@ async function deriveKey(password, salt) {
     ["deriveKey"]
   );
 
-  o.subtle.encrypt(
-    { name: "AES-GCM", iv },
-    key,
-    new TextEncoder().encode(JSON.stringify(dataToProtect))
-  );
-
-  const combined = new Uint8Array(
-    salt.length + iv.length + encrypted.byteLength
-  );
-
-  combined.set(salt, 0);
-  combined.set(iv, salt.length);
-  combined.set(new Uint8Array(encrypted), salt.length + iv.length);
-
-  let binary = "";
-  for (let i = 0; i < combined.length; i++) {
-    binary += String.fromCharCode(combined[i]);
-  }
-
-  const base64 = btoa(binary);
-
-  console.log(
-    "아래 문자열을 ENCRYPTED_PAYLOAD에 넣으세요:\n\n" + base64
-  );
-
-  return base64;
-}
-
 async function unlockData(password, base64Payload) {
   try {
     if (!base64Payload ||
