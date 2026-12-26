@@ -619,25 +619,6 @@ function renderSecretCodes() {
   });
 }
 
-    copyButton.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(String(item.code ?? ""));
-        copyButton.textContent = "복사 완료!";
-      } catch (error) {
-        copyButton.textContent = "복사 실패";
-      }
-
-      setTimeout(() => {
-        copyButton.textContent = "암호문 복사";
-      }, 1400);
-    });
-
-    content.append(codeText, copyButton);
-    card.append(titleButton, content);
-    list.appendChild(card);
-  });
-}
-
 function showHint() {
   hintUsed = true;
   $("hintText").style.display = "block";
