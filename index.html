@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W924 암호화 도구</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f3f5fa; margin: 0; padding: 40px 20px; color: #222; }
+    .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px #00000010; }
+    h1 { text-align: center; color: #263b70; user-select: none; }
+    h1 span { cursor: pointer; }
+    .subtitle { text-align: center; color: #777; margin-bottom: 30px; }
+    textarea { width: 100%; height: 120px; padding: 14px; border: 1px solid #ccc; border-radius: 9px; font-size: 16px; resize: vertical; }
+    button { width: 100%; padding: 14px; margin-top: 12px; border: none; border-radius: 9px; background: #304b91; color: white; font-size: 16px; cursor: pointer; }
+    button:hover { background: #20376e; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .copy { background: #606b80; }
+    .legacy-btn { background: #475b8c; }
+    .section-title { margin-top: 25px; font-weight: bold; }
+    #output { min-height: 80px; padding: 14px; background: #f0f2f7; border-radius: 9px; overflow-wrap: anywhere; line-height: 1.7; white-space: pre-wrap; }
+    #status { text-align: center; color: #304b91; margin-top: 12px; }
+    #loginScreen { max-width: 570px; min-height: 420px; margin: 0 auto; background: white; padding: 45px; border-radius: 22px; box-shadow: 0 4px 30px #00000010; text-align: center; }
+    #loginScreen h2 { color: #263b70; margin-top: 20px; }
+    #passwordInput { width: 100%; padding: 17px; border: 1px solid #ccc; border-radius: 12px; font-size: 17px; margin-top: 35px; }
+    #loginStatus { color: #b33; margin-top: 15px; min-height: 20px; }
+    #hintArea { margin-top: 18px; }
+    #hintButton { background: #606b80; }
+    #hintText { display: none; margin-top: 14px; padding: 15px; background: #f0f2f7; border-radius: 9px; color: #304b91; }
+    #warningText { position: fixed; bottom: 14px; right: 16px; font-size: 12px; color: #555; opacity: 0.25; pointer-events: none; display: none; }
+    #finalNotice { display: none; margin-top: 25px; padding: 15px; background: #f0f2f7; border-radius: 9px; font-size: 13px; line-height: 1.8; color: #666; }
+    #secretMessage { position: fixed; bottom: 12px; left: 14px; font-size: 11px; line-height: 1.6; color: #777; opacity: 0; pointer-events: none; transition: opacity 1.5s; white-space: pre-line; }
+    #secretMessage.show { opacity: 0.45; }
+    #horrorScreen { display: none; position: fixed; inset: 0; z-index: 9999; background: #080808; overflow: hidden; }
+    .horrorRow { position: absolute; left: 0; width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 0 12px; overflow: visible; white-space: nowrap; }
+    .horrorRow.center { justify-content: center; }
+    .horrorText { color: #ff1717; font-weight: 900; font-size: clamp(17px, 3.5vw, 32px); white-space: nowrap; flex-shrink: 0; }
+    .chaosText { position: absolute; color: #ff1717; font-weight: 900; white-space: nowrap; font-size: clamp(20px, 4vw, 42px); animation: chaosShake 0.1s infinite alternate; user-select: none; }
+    #horrorTitle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #ff1717; font-size: clamp(28px, 7vw, 65px); font-weight: 900; white-space: nowrap; z-index: 2; animation: titleShake 0.09s infinite; }
+    @keyframes titleShake {
+      0% { transform: translate(-50%, -50%) rotate(-1deg); }
+      25% { transform: translate(-51%, -49%) rotate(1deg); }
+      50% { transform: translate(-49%, -51%) rotate(-1.5deg); }
+      75% { transform: translate(-50%, -50%) rotate(1deg); }
+      100% { transform: translate(-51%, -50%) rotate(0deg); }
+    }
+    @keyframes chaosShake {
+      0% { transform: translate(0, 0) rotate(-2deg); }
+      25% { transform: translate(3px, -2px) rotate(2deg); }
+      50% { transform: translate(-3px, 2px) rotate(-1deg); }
+      75% { transform: translate(2px, 3px) rotate(2deg); }
+      100% { transform: translate(-2px, -3px) rotate(-2deg); }
+    }
+    #secretVault { margin-top: 30px; padding-top: 20px; border-top: 1px solid #e3e6ee; }
+    .secret-item { margin-top: 10px; border: 1px solid #dce1eb; border-radius: 10px; overflow: hidden; background: #fff; }
+    .secret-title { width: 100%; margin: 0; border-radius: 0; text-align: left; background: #eef1f8; color: #263b70; font-weight: bold; }
+    .secret-title:hover { background: #e2e7f2; }
+    .secret-content { padding: 12px; }
+    .secret-code { padding: 12px; border-radius: 8px; background: #f0f2f7; overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.6; }
+    .secret-copy { margin-top: 8px; padding: 10px; font-size: 14px; }
+    .vault-empty { color: #777; font-size: 14px; text-align: center; padding: 14px 5px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 500px) {
+      #loginScreen { padding: 30px 22px; min-height: 380px; }
+      .horrorRow { gap: 6px; padding: 0 5px; }
+      .horrorRow .horrorText { font-size: 17px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loginScreen">
+    <h2>W924</h2>
+    <p class="subtitle">PRIVATE ACCESS</p>
+
+    <input
+      type="password"
+      id="passwordInput"
+      placeholder="비밀번호를 입력하세요."
+      autocomplete="off"
+      onkeydown="if(event.key === 'Enter') checkPassword()"
+    >
+
+    <button onclick="checkPassword()">입장하기</button>
+
+    <p id="loginStatus"></p>
+
+    <div id="hintArea" hidden>
+      <button id="hintButton" onclick="showHint()">힌트 보기</button>
+      <div id="hintText">힌트: 1234입니다.</div>
+    </div>
+
+    <div id="finalNotice">
+      힌트를 더 알고 싶으신가요?<br>
+      지금 화면을 캡처하여 원호에게 물어보세요!
+    </div>
+  </div>
+
+  <div id="warningText">입력하면 안 돼</div>
+
+  <div class="container" id="mainApp" hidden>
+    <h1>
+      W<span onclick="secretClick('9')">9</span><span onclick="secretClick('2')">2</span><span onclick="secretClick('4')">4</span>
+    </h1>
+
+    <p class="subtitle">W924 TEXT ENCRYPTION</p>
+
+    <p class="section-title">원문 또는 암호문 입력</p>
+
+    <textarea
+      id="input"
+      placeholder="암호화하거나 복호화할 문장을 입력하세요."
+    ></textarea>
+
+    <button onclick="encrypt()">암호화 (W924)</button>
+    <button onclick="decrypt()">복호화 (W924)</button>
+    <button class="legacy-btn" onclick="decryptLegacyAction()">전 암호 복호화</button>
+
+    <p class="section-title">결과</p>
+    <div id="output">결과가 여기에 표시됩니다.</div>
+
+    <button class="copy" onclick="copyResult()">결과 복사</button>
+
+    <p id="status"></p>
+
+    <div id="secretVault">
+      <p class="section-title">암호 보관함</p>
+      <p class="subtitle">제목을 누르면 암호문을 확인할 수 있습니다.</p>
+      <div id="secretCodeList"></div>
+    </div>
+  </div>
+
+  <div id="horrorScreen">
+    <div id="horrorTitle">안 된다고 했잖아.</div>
+    <div id="horrorRows"></div>
+    <div id="chaosTexts"></div>
+  </div>
+
+  <div id="secretMessage"></div>
+
+  <script>
+    // 콘솔에서 generateEncryptedPayload("비밀번호") 실행 후 나온 값을 아래에 붙여넣으세요.
+    const ENCRYPTED_PAYLOAD = "여기에_생성된_암호문을_붙여넣으세요";
+
+    let secretCodes = [];
+    let hasValidResult = false;
+    let hintUsed = false;
+    let confirmationMode = false;
+    let horrorStarted = false;
+
+    async function deriveKey(password, salt) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: salt,
+          iterations: 100000,
+          hash: "SHA-256"
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    // [암호문 생성 완료 후 이 함수 전체를 삭제하세요]
+    async function generateEncryptedPayload(newPassword) {
+      const dataToProtect = {
+        codes: [
+          { title: "내가 유일하게 외운 암호", code: "BFBC C4C4" },
+          { title: "처음 만든 암호", code: "BFBC C4C4 C75C B018 A0C0 AFD8 BA9C CC6C" },
+          { title: "암호 3", code: "C180 C180 A1C0 C185 C774 CD2D CB54 A0C0" },
+          { title: "암호 4", code: "BE24 CD2C CD2C C971 D55C BE24 B7A4" },
+          { title: "암호 5", code: "BE24 CD2C BC9C B908 AEC0 CF26 BE24" },
+          { title: "암호 6", code: "C880 C878 C47C D60C BA9C CA24 BC98 CA24" },
+          { title: "암호 7", code: "ACF8 CD50 C11C BFBC C4C4 B908 C364 0201" },
+          { title: "이거 만들기 전에 사용했던 암호'이 사이트로 복호화 X'", code: "C0AC B791 D574 C5B8 C81C B098 2764 FE0F" },
+          { title: "전암호 2", code: "C0AC B791 D574 C5B8 C81C B098 ADF8 B0A0" },
+          { title: "전암호 3", code: "ADF8 B0A0 B3C4 B108 B97C C0AC B791 D574" },
+          { title: "전암호 4", code: "B098 B294 C9C0 AE08 C744 AE30 B2E4 B824" },
+          { title: "전암호 5", code: "B9C8 C9C0 B9C9 D76C B9DD C744 AC00 C838" },
+          { title: "전암호 6", code: "B098 C544 C9C1 B108 B97C C88B C544 D574" }
+        ],
+        easterEgg: "이스터에그!\n이원호는 아직 민채를 좋아합니다.\n언제까지일지는 모르겠지만, 영원했으면 좋겠어요."
+      };
+
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(newPassword.trim().toUpperCase(), salt);
+
+      const enc = new TextEncoder();
+      const encrypted = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv: iv },
+        key,
+        enc.encode(JSON.stringify(dataToProtect))
+      );
+
+      const combined = new Uint8Array(salt.length + iv.length + encrypted.byteLength);
+      combined.set(salt, 0);
+      combined.set(iv, salt.length);
+      combined.set(new Uint8Array(encrypted), salt.length + iv.length);
+
+      let binary = "";
+      for (let i = 0; i < combined.byteLength; i++) {
+        binary += String.fromCharCode(combined[i]);
+      }
+      const base64 = btoa(binary);
+      console.log("아래 문자열을 복사해서 ENCRYPTED_PAYLOAD 변수에 넣으세요:\n\n" + base64);
+      return base64;
+    }
+
