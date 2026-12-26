@@ -133,7 +133,7 @@ W<span onclick="secretClick('9')">9</span><span onclick="secretClick('2')">2</sp
 
 <script>
 
-const ENCRYPTED_PAYLOAD = "여기에_생성된_암호문을_붙여넣으세요";
+const ENCRYPTED_PAYLOAD = "AarMCV3MoB++7Yr9ukXkOowKq+jYM4wI6NK0q0rrnNepds17ux2urr3fCowTCw8M5GKk+CBh50ddqFo7MgmgrgSlSea+4dHJ+Q4JyLi9MzfvCzcCeP6E7BmYyV8RKg0cjpJV+XFp/YAG7NlVeS7e+mpE8HMYYDLiVq38ZV9pJ4ozaWvPsgKhB5vAHzbX5UwO8SMxgSHJECgZ/iX4LHV1eHH7qR+48FFXG2G9tbcJ/X+UeTKYTEKRpe7WE3Brm2ntcCrG9UclTForyLDYXSCmPW/V+UiQv7aEplWv2uVUBmP1+86v5EX31TZRNwW0E6SYNqwCJNblYQH7l6L3SHtVvR3cYX0SddDzOLvhi9U0GVC0/RAUqpmOt61hMm2/HPlGKvEQEZO3fTkbBaMu5W5N8V4PTgb8KchzMlA3cDz8maINFRpKzHzcbWmJBSvyxEY7wQWbukTJh0tszyxs4N58aKXtvQpvUdD0LzRsK11rIib7HrLD+W70HKpgMIdvTjmguYyH3yzHv+f8g4vqEOSmdsmmBF5wuSECK36ksROUGHEZR33ER2Nz4NwnUKYbPSjz2IRHxkEN4wn9cliuSHZOaB3XuedmEkT6TG4UtqRGFKqR5Q3jfVvEpFRoQL3qNdS1WqZA1Cmx+d5/4hnV65hb5sLT+Jhx7C5R2+/sixmJGlhlVjdKxvh89wFAquyr2p2rvhjAkP8BI6LM1TsX39SUxEjelg0sYeLoxIBVRGEbaaItPFVxoQcaxwfVMEYtITs6ltkC69j4LWGbhWkUHtbdCdQEkPFEu5LFJXI/diZXgXPGbUHoyXuKrus14FVePi0phCIAHjjy7gtS+xWqPhv/c1B3JKENGKf7L6XZJHQfw7Wefb58EXCw+R/J3oYtqCNb+syCdTt75/DaBZGXuiFcAr3j13tuxUiqHdEqmUgSh6gX2h7DI69TaeL1EqhJcBKP2WLkKAYphd22F1BkUqUuj7HamKA9+Nbn7kF0lTrwzm7hRhY422eY6bPErMH6pQP/U3Vpgdm1HGklIDfdKVZzYhHZIf1JmrYJ0blMA7RtqORps0MAISn0/5pR25DSyc1uWDr2G4MwSmatFuYbyoCbokJDmiAzvp1EPVf6+/tprUkU/DCtsoxRbbmgcsAfhnNACJr17v3aR60MGVzE2BJMkhuX3MzAKyzcvQ3vJz0/p2ILb3BuPRqlVaNhM+/W89M/XzX4n7CamgaM1ClzQJkwI5ZPmtD4Gwbw/yi6SXwd39xWHWQ/3DDfm/XBZma9Sj4i4J+Dx1DEYNjtJDRA+aSvzkzudVWro77uc+ls8vgPPldXo7w4NsRCaYD3RK2VrD/bibjcjgzTcvPNdM36c3LbnzbR7og1bRosnZZUOUPhtV8jG/AP1rB9UH2qYdtHHHP6BZPppkINtz+AWsDIgt2QuCDpaZh5QeO45b3OqFIzSJmlTl1ljbBvnCeldiKDCfD74mhOceYclB0YhXZ2Pi8OZ0liaIXsn1uC77GZ85Tk0gfxXddd7QiaebrcXMCi+PYPtm/G6Pd5x7XrcfPdFPPOUA==";
 
 let secretCodes = [];
 let hasValidResult = false;
@@ -223,7 +223,6 @@ async function generateEncryptedPayload(newPassword) {
   return base64;
 }
 
-/* 암호문 해독 */
 async function unlockData(password,base64Payload) {
   try {
     if(!base64Payload || base64Payload.includes("여기에_")){
@@ -257,23 +256,6 @@ async function unlockData(password,base64Payload) {
   }
 }
 
-/* 로그인 */
-async function checkPassword() {
-  if(horrorStarted) return;
-
-  const input = document.getElementById("passwordInput");
-  const password = input.value;
-  const loginStatus = document.getElementById("loginStatus");
-
-  if(password === "1234" && hintUsed && !confirmationMode){
-    confirmationMode = true;
-    loginStatus.textContent = "한 번 더 입력해주세요.";
-    input.value = "";
-    input.placeholder = "한 번 더 입력해주세요.";
-    document.getElementById("warningText").style.display = "block";
-    return;
-  }
-
   if(password === "1234" && confirmationMode){
     startHorror();
     return;
@@ -298,7 +280,6 @@ async function checkPassword() {
   document.getElementById("hintArea").hidden = false;
 }
 
-/* 암호 보관함 */
 function renderSecretCodes() {
   const list = document.getElementById("secretCodeList");
   list.innerHTML = "";
@@ -361,15 +342,12 @@ function renderSecretCodes() {
   });
 }
 
-/* 힌트 */
 function showHint() {
   hintUsed = true;
   document.getElementById("hintText").style.display = "block";
   document.getElementById("hintButton").textContent = "힌트 확인 완료";
   document.getElementById("hintButton").disabled = true;
 }
-
-/* 입장 */
 function enterSite() {
   document.getElementById("loginScreen").hidden = true;
   document.getElementById("warningText").style.display = "none";
@@ -377,7 +355,6 @@ function enterSite() {
   renderSecretCodes();
 }
 
-/* 공포 연출 */
 function createHorrorText(parent,className) {
   const text = document.createElement("div");
   text.className = className;
@@ -480,7 +457,6 @@ function finishHorror() {
   horrorStarted = false;
 }
 
-/* W924 암호화 */
 function encryptW924(text) {
   const result = [];
 
@@ -498,7 +474,6 @@ function encryptW924(text) {
   return result.join(" ");
 }
 
-/* W924 복호화 */
 function decryptW924(text) {
   const result = [];
   const tokens = text.trim().split(/\s+/);
@@ -515,7 +490,6 @@ function decryptW924(text) {
   return result.join("");
 }
 
-/* 이전 방식 복호화 */
 function decryptLegacy(text) {
   const tokens = text.trim().split(/\s+/);
   const result = [];
@@ -539,7 +513,6 @@ function decryptLegacy(text) {
   return result.join("");
 }
 
-/* 결과 표시 */
 function showResult(action) {
   const input = document.getElementById("input").value;
   const output = document.getElementById("output");
@@ -581,7 +554,6 @@ function encrypt(){showResult("encrypt")}
 function decrypt(){showResult("decrypt")}
 function decryptLegacyAction(){showResult("legacy")}
 
-/* 결과 복사 */
 async function copyResult() {
   const output = document.getElementById("output").textContent;
   const status = document.getElementById("status");
@@ -599,7 +571,6 @@ async function copyResult() {
   }
 }
 
-/* 이스터에그 */
 let secretStep = 0;
 let clickCount = 0;
 
