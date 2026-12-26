@@ -372,7 +372,6 @@ button:disabled { opacity: 0.6; cursor: default; }
 <div id="secretMessage"></div>
 
 <script>
-// 실제 생성한 암호문으로 교체해야 합니다.
 const ENCRYPTED_PAYLOAD = "waIWy5M+upm7QBGuuVQThQOhKt2bA2NxkG09ngsJalL72gMwQ6OLn1O3MID0wzKEBpQFNi/K64MlID/LRu8yhmz/gjZZWL022u5ETwHitg2jBodQ1oG9LzmuEL8a6d5OA0MpFOfiBtJ3T5zJ9ubNWyTcBS8d/OqvZfDek8WjydQak4dih44iFpTuGJAqykCP68Q7VrULXX7/by/54rCTQHdA4VmvUsk3R0L5yoCq1HhCFNkFO1UHIdgE87OtdJ64S972bLbwRz0163aOIrc33Yuafsjh36euuwudQ23BykWPsDAcF+ew3/0Da81jX9itM2YjlWb7q1nNbidMexfBsGHwKup3t5mtOHv3olNaQtJwSD4Qv8671ma5/RMbuSAPIMbfVGs5p/2nGuuMRcDZ+IH6G3sC4lOc+4J1gUvxqmmcQd7RQd1OvzNfNg+mrBUA8XXNc4TpEuEAf/fe+8vdrdHrzbqsV8WmwHg3mMT6jrsQbLgs6Hih65yD07RW/aD4SEwWqVBq6K17a+8btrVsdMMa3/1Vbfs9lcmYn/2MnL9zefV5dPumVDkAp8dWQ2pFTYGX7nsMNF6jx0iNGXsQq7O/SEmucVHPNxeMNo+RY9LxfLim16pb/DKFpQ4+06Hs62OBaxOemRmVg8SB6ojXAav8n9wYa665JjmIaRctxTAounXpUuTXc030giZuysJ+jLRdABFTb15O/EqtXZRUt+2LhZ+TPcLfLKrMWPTXwSKMlwTytcuaVbug3ZYXJgHoyqcPgH+rhwcrcYEf05+kcgs1PWfuCgbbgZVUsN7uf9QUwemiZhDBehJlFK7Ch2U1FI7K8O4n20WhX5peee+BoxIHNFfDfRdYL/Bdrk2fMfFQiotMeWfkjxIg9BhVij+IvC1x7BbQ7hMuTHEiWW39RQ1zD597LocPG4328RwskuiapX//d69PcBLwI9VPeIoh+s+QC1EpFKeDRr2yzFSeOPqqw3dE4t0YMjNiz6aq7LbvjA+uKFc9+ARsCgv6VtXCw0uCn6WZDez4SFibdbubzi7G8zOWQJbM5m5YglYEmxyHA7ZBaBw/QNn7unXIlSrRuNlxhbRyM/LAJ9FXgt04VD+2IoQVaOCcd2OlqTmmLRkaRgCDK/q3+bqvK4rBHRoO9dIpK1A56yWHbwhY8WkDc+Vy8Kb8jdbpQJwvtcArxuyRCH07RIZFIChIbpCzFb2OGfOYq94Cyk6K22ZPn1trwSxPtdmWH2u/6EPLrhXOfnVxsVlwUzV+YnBUT9wUVCRVM4OXhVwFYBCFz4vS7GMTcFFE1D+uop6yuxL5AwPcjSk9fpUGVRw/68q72NT3BsheRj67ZyZNtiw6m1u8O1FLda2KH/XVOokDIz1V5U9/oqcdhfxNGNeAJ1DhHy1TpqB/L0r5UFuWNcxJ722/n+5t2zvFU1ibdrMxxhbE6SQPc7P/59Yg5saVJ3kpwyDoVFk+UPZbQ9ABy8KV8HOpNSk2nXKlERAeKlCzaG181xecOT9bktS8lhhf9aFFONtPF4LsnWdfC+Ntk862rumRXBsqsw==";
 
 let secretCodes = [];
@@ -408,9 +407,6 @@ async function deriveKey(password, salt) {
     ["encrypt", "decrypt"]
   );
 }
-
-// 암호문 생성용 함수
-// 개발 단계에서만 사용하고, 완성 후 공개 사이트에서는 제거하세요.
 async function generateEncryptedPayload(newPassword) {
   const dataToProtect = {
     codes: [
@@ -420,6 +416,8 @@ async function generateEncryptedPayload(newPassword) {
       { title: "암호 4", code: "BE24 CD2C BC9C B908 AEC0 CF26 BE24" },
       { title: "암호 5", code: "C880 C878 C47C D60C BA9C CA24 BC98 CA24" },
       { title: "암호 6", code: "ACF8 CD50 C11C BFBC C4C4 B908 C364 0201" },
+      { title: "암호 7", code: "CA0C B971 D754 BFB8 C458 D754 C978 C970" },
+      { title: "암호 8", code: "CA0C B971 D754 '3000' BC9C D70C" '3000은 복호화 대상이 아님' },
       { title: "이거 만들기 전에 사용했던 암호1", code: "C0AC B791 D574 C5B8 C81C B098 2764 FE0F" },
       { title: "전 암호 2", code: "C0AC B791 D574 C5B8 C81C B098 ADF8 B0A0" },
       { title: "전 암호 3", code: "ADF8 B0A0 B3C4 B108 B97C C0AC B791 D574" },
