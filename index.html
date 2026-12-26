@@ -276,6 +276,13 @@ button:disabled { opacity: 0.6; cursor: default; }
   white-space: pre-wrap;
   line-height: 1.6;
 }
+  
+  .secret-note {
+  color: #777;
+  font-size: 13px;
+  margin: 10px 2px;
+  line-height: 1.6;
+}
 
 .secret-copy {
   margin-top: 8px;
@@ -409,8 +416,10 @@ async function deriveKey(password, salt) {
 
 async function unlockData(password, base64Payload) {
   try {
-    if (!base64Payload ||
-        base64Payload.includes("여기에_생성된")) {
+    if (
+      !base64Payload ||
+      base64Payload.includes("여기에_생성된")
+    ) {
       return null;
     }
 
@@ -438,10 +447,10 @@ async function unlockData(password, base64Payload) {
     return JSON.parse(
       new TextDecoder().decode(decrypted)
     );
- } catch (error) {
+  } catch (error) {
     console.error("복호화 상세 오류:", error);
     return null;
-}
+  }
 }
 
 async function checkPassword() {
