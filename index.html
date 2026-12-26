@@ -256,11 +256,6 @@ async function unlockData(password,base64Payload) {
   }
 }
 
-  if(password === "1234" && confirmationMode){
-    startHorror();
-    return;
-  }
-
   if(!password){
     loginStatus.textContent = "비밀번호를 입력해주세요.";
     return;
